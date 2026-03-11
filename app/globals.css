@@ -196,30 +196,30 @@
 
 /* Theme Toggle Animation - View Transitions API */
 ::view-transition-group(root) {
+  animation-duration: 0.7s;
   animation-timing-function: var(--expo-out);
 }
 
 ::view-transition-new(root) {
-  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="0" cy="0" r="18" fill="white" /></svg>') top left / 0 no-repeat;
-  mask-origin: content-box;
-  animation: scale 1s;
-  transform-origin: top left;
+  animation: reveal 0.7s forwards;
 }
 
-::view-transition-old(root),
-  .dark::view-transition-old(root) {
-  animation: scale 1s;
-  transform-origin: top left;
+::view-transition-old(root) {
+  animation: none;
   z-index: -1;
 }
 
-.dark::view-transition-new(root) {
-  animation: scale 1s;
+.dark::view-transition-old(root) {
+  animation: none;
+  z-index: -1;
 }
 
-@keyframes scale {
+@keyframes reveal {
+  from {
+    clip-path: circle(0px at var(--theme-toggle-x, 50%) var(--theme-toggle-y, 50%));
+  }
   to {
-    mask-size: 350vmax;
+    clip-path: circle(150vmax at var(--theme-toggle-x, 50%) var(--theme-toggle-y, 50%));
   }
 }
 
@@ -227,6 +227,7 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root) {
     animation: none;
+    clip-path: none;
   }
 }
 

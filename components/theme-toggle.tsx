@@ -37,13 +37,9 @@ export function ThemeToggle() {
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
       
-      // Convert to percentages for mask positioning
-      const xPercent = (x / window.innerWidth) * 100;
-      const yPercent = (y / window.innerHeight) * 100;
-      
-      // Set CSS custom properties for animation origin
-      document.documentElement.style.setProperty('--theme-toggle-x', `${xPercent}%`);
-      document.documentElement.style.setProperty('--theme-toggle-y', `${yPercent}%`);
+      // Convert to px for mask positioning
+      document.documentElement.style.setProperty('--theme-toggle-x', `${x}px`);
+      document.documentElement.style.setProperty('--theme-toggle-y', `${y}px`);
     }
 
     // Start the view transition
