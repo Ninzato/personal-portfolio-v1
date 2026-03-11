@@ -1,57 +1,40 @@
-# Beautiful Portfolio Template
+# Ridza Ninzato - Personal Portfolio
 
-A modern and responsive portfolio template built with Next.js, Tailwind CSS, and Shadcn UI, and Shadcn UI Blocks.
+This is the source code for my personal portfolio website, built with modern web technologies to showcase my projects, skills, and professional experience.
 
-## Demo
+## ✨ Tech Stack
 
-[Live Demo](https://shadcn-portfolio-template.vercel.app/)
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components:** [Shadcn UI](https://ui.shadcn.com/)
+- **Icons:** [Lucide React](https://lucide.dev/) & [Tabler Icons](https://tabler-icons.io/)
+- **Animations:** [Motion](https://motion.dev/)
 
-## Preview
+## 🚀 Getting Started
 
-![Preview](./public/preview.png)
-
-## Features
-
-- 🎨 Modern and clean design
-- 📱 Fully responsive layout
-- 🎯 Built with Next.js 15
-- 💅 Styled with Tailwind CSS `4.0`
-- 🧩 Built with [Shadcn UI](https://ui.shadcn.com) and [Shadcn UI Blocks](https://shadcnui-blocks.com)
-- 🌙 Dark mode support
-
-## Getting Started
+To run this project locally, follow these steps:
 
 1. Clone the repository:
 
-```bash
-git clone https://github.com/akash3444/portfolio-template.git
-cd shadcn-ui-landing-page
-```
+   ```bash
+   git clone <your-repo-url>
+   cd personal-portfolio-v1
+   ```
 
-2. Install dependencies:
+2. Install the dependencies:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
 3. Start the development server:
 
-```bash
-npm run dev
-```
+   ```bash
+   npm run dev
+   ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Customization
+## 🤝 Contributing
 
-1. Replace the placeholder images with your own content.
-2. Modify the text and styles in the components to match your brand and messaging.
-3. Add your own features and sections as needed.
-
-## Why this template?
-
-This project is a base template for a portfolio. It is built with Next.js, Tailwind CSS, Shadcn UI, and Shadcn UI Blocks. It is a great starting point for a portfolio. You can customized the content and media files as per your needs. It is not intended to be a complete solution for a portfolio. It is intended to be a starting point for a portfolio.
-
-## Contributing
-
-If you have any suggestions or improvements, please create an issue or submit a pull request.
+This is a personal portfolio repository. However, if you have any suggestions or find any bugs, feel free to open an issue or submit a pull request!
