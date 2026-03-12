@@ -56,13 +56,13 @@ const Experience = () => {
     {
       title: "Web Developer",
       company: "Mandaya Royal Hospital Puri",
-      period: "Jan 2025 - Present",
+      period: "Jan 2025 - Nov 2025",
       description:
         "Maintained and extended a legacy internal system. Developed a new dashboard for hospital staff to manage patient data and medical records, including secure document delivery to patients. Ensured smooth functionality and integration with existing workflows.",
       technologies: ["Vue", "Keycloak", "TypeScript", "Nginx", "Docker", "Socket.io"],
     },
     {
-      title: "Full Stack Developer",
+      title: "Full Stack Developer (Freelance)",
       company: "TRWeb Consultant",
       period: "Apr 2024 - Present",
       description:
@@ -70,9 +70,9 @@ const Experience = () => {
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Shadcn UI", "Supabase", "Stripe", "Resend", "Vercel"],
     },
     {
-      title: "Frontend Developer",
+      title: "Frontend Developer (Freelance)",
       company: "PostiveLab",
-      period: "2018 - 2019",
+      period: "Jan 2025 - Present",
       description:
         "Collaborated with a backend team to develop a clean and responsive frontend app using various frontend framework. Contributed to UX planning, feature scoping, and frontend architecture to ensure a polished user experience.",
       technologies: ["React", "Vue", "TypeScript", "Tailwind CSS"],
