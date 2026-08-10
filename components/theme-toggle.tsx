@@ -9,12 +9,13 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const { setTheme, resolvedTheme } = useTheme();
+  const { setTheme, theme } = useTheme();
   const transitionInFlight = useRef(false);
 
   useEffect(() => {
+    if (theme !== "light" && theme !== "dark") setTheme("light");
     setMounted(true);
-  }, []);
+  }, [setTheme, theme]);
 
   if (!mounted) {
     return (
@@ -32,7 +33,7 @@ export function ThemeToggle() {
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
     if (transitionInFlight.current) return;
 
-    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+    const nextTheme = theme === "dark" ? "light" : "dark";
     if (
       typeof document.startViewTransition !== "function" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -67,7 +68,7 @@ export function ThemeToggle() {
     }
   };
 
-  const isDark = resolvedTheme === "dark";
+  const isDark = theme === "dark";
   const themeLabel = isDark ? "Switch to light theme" : "Switch to dark theme";
 
   return (
