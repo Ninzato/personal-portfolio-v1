@@ -20,7 +20,7 @@ const Experience = () => {
 
         <div className="space-y-8">
           {portfolioContent.experience.map((item, index) => (
-            <div
+            <article
               key={index}
               className="p-6 sm:p-8 rounded-xl border border-border bg-card space-y-6"
             >
@@ -81,7 +81,7 @@ const Experience = () => {
                   </Badge>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

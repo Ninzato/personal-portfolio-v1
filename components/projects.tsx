@@ -9,7 +9,10 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const isKomo = project.id === "komo-pos";
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-card overflow-hidden transition-all hover:border-border/80">
+    <article
+      id={project.id}
+      className="flex flex-col rounded-xl border border-border bg-card overflow-hidden transition-all hover:border-border/80"
+    >
       {/* Image or Aspect-Ratio Placeholder */}
       <div className="relative w-full aspect-[16/10] bg-muted/60 border-b border-border/60 overflow-hidden flex flex-col justify-center items-center p-6 select-none">
         {project.image ? (
@@ -162,7 +165,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

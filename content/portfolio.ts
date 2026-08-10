@@ -96,6 +96,7 @@ export const portfolioContent = {
       category: "Point of Sale System",
       role: "Frontend Developer",
       image: "/komo-pos.png", // Set to null until screenshot file is provided (e.g. "/komo-pos-preview.png")
+      imageAlt: "Komo POS multi-branch café cashier and operations interface",
       overview: "A multi-branch café system created to replace a difficult off-the-shelf Point of Sale platform and make everyday operations easier for cashiers, supervisors, and management.",
       clientContext: "Komo is a café with three branches in Malaysia. The client previously used StoreHub, which was difficult to use and provided insufficient support for their operational needs.",
       transparencyNote: "Built by a small team using Forkiva as the initial foundation, then adapted to Komo’s operational workflows. I owned the frontend implementation across the cashier, administration, reporting, online-ordering, payment, and real-time experiences.",
