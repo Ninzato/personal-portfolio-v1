@@ -1,102 +1,87 @@
 import { Badge } from "@/components/ui/badge";
-import { IconBuilding, IconCalendar } from "@tabler/icons-react";
-
-interface ExperienceItemProps {
-  title: string;
-  company: string;
-  period: string;
-  description: string;
-  technologies: string[];
-}
-
-const ExperienceItem = ({
-  title,
-  company,
-  period,
-  description,
-  technologies,
-}: ExperienceItemProps) => {
-  return (
-    <div className="relative pl-8 not-last:pb-12">
-      {/* Timeline line */}
-      <div className="absolute left-0 top-2.5 h-full w-[2px] bg-muted group-first:h-[calc(100%-24px)] group-first:top-6">
-        <div className="absolute h-3 w-3 -left-[5px] top-0 rounded-full border-2 border-primary bg-background" />
-      </div>
-
-      {/* Content */}
-      <div className="space-y-3">
-        <div className="flex items-center gap-3">
-          <div className="flex-shrink-0 size-9 bg-accent rounded-full flex items-center justify-center">
-            <IconBuilding className="size-5 text-muted-foreground" />
-          </div>
-          <span className="text-lg font-semibold">{company}</span>
-        </div>
-        <div>
-          <h3 className="text-xl font-medium">{title}</h3>
-          <div className="flex items-center gap-2 mt-1 text-sm">
-            <IconCalendar className="size-4" />
-            <span>{period}</span>
-          </div>
-        </div>
-        <p className="text-muted-foreground">{description}</p>
-        <div className="flex flex-wrap gap-2">
-          {technologies.map((tech) => (
-            <Badge key={tech} variant="secondary" className="rounded-full">
-              {tech}
-            </Badge>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
+import { portfolioContent } from "@/content/portfolio";
+import { IconBuilding, IconCalendar, IconCheck } from "@tabler/icons-react";
 
 const Experience = () => {
-  const experiences = [
-    {
-      title: "Web Developer",
-      company: "Mandaya Royal Hospital Puri",
-      period: "Jan 2025 - Present",
-      description:
-        "Maintained and extended a legacy internal system. Developed a new dashboard for hospital staff to manage patient data and medical records, including secure document delivery to patients. Ensured smooth functionality and integration with existing workflows.",
-      technologies: ["Vue", "Keycloak", "TypeScript", "Nginx", "Docker", "Socket.io"],
-    },
-    {
-      title: "Full Stack Developer",
-      company: "TRWeb Consultant",
-      period: "Apr 2024 - Present",
-      description:
-        "Worked closely with a designer to bring websites to life, building landing pages and SaaS marketing sites from scratch using Next.js and Tailwind. Responsible for frontend and backend development, optimization, and deployment to production.",
-      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Shadcn UI", "Supabase", "Stripe", "Resend", "Vercel"],
-    },
-    {
-      title: "Frontend Developer",
-      company: "PostiveLab",
-      period: "2018 - 2019",
-      description:
-        "Collaborated with a backend team to develop a clean and responsive frontend app using various frontend framework. Contributed to UX planning, feature scoping, and frontend architecture to ensure a polished user experience.",
-      technologies: ["React", "Vue", "TypeScript", "Tailwind CSS"],
-    },
-  ];
-
   return (
-    <section id="experience" className="relative py-20 px-6">
+    <section id="experience" className="relative py-20 px-6 border-t border-border/40">
       <div className="max-w-screen-md mx-auto">
         <div className="text-center mb-12">
           <Badge variant="secondary" className="mb-4">
             Experience
           </Badge>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
-            Professional Journey
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            Professional Experience
           </h2>
-          <p className="text-muted-foreground mt-2 sm:mt-4 text-lg">
-            A timeline of my professional growth and key achievements
+          <p className="text-muted-foreground mt-3 text-base sm:text-lg max-w-xl mx-auto">
+            Engineering contributions in hospital operations, clinical platforms, and complex web applications.
           </p>
         </div>
 
-        <div className="relative">
-          {experiences.map((experience, index) => (
-            <ExperienceItem key={index} {...experience} />
+        <div className="space-y-8">
+          {portfolioContent.experience.map((item, index) => (
+            <div
+              key={index}
+              className="p-6 sm:p-8 rounded-xl border border-border bg-card space-y-6"
+            >
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border/40">
+                <div className="flex items-center gap-3">
+                  <div className="size-10 rounded-full bg-accent-green-subtle/50 border border-accent-green-border/30 flex items-center justify-center flex-shrink-0 text-accent-green">
+                    <IconBuilding className="size-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-foreground">{item.company}</h3>
+                    <p className="text-sm font-medium text-muted-foreground">{item.title}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground font-mono bg-muted/50 px-3 py-1.5 rounded-full w-fit">
+                  <IconCalendar className="size-4" aria-hidden="true" />
+                  <span>{item.period}</span>
+                </div>
+              </div>
+
+              {/* Overview */}
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {item.overview}
+              </p>
+
+              {/* Contribution Groups */}
+              <div className="space-y-4">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Key Systems & Contributions
+                </h4>
+                <div className="grid grid-cols-1 gap-4">
+                  {item.contributionGroups.map((group) => (
+                    <div
+                      key={group.heading}
+                      className="p-4 rounded-lg bg-muted/30 border border-border/50 space-y-1.5"
+                    >
+                      <div className="flex items-center gap-2">
+                        <IconCheck className="size-4 text-accent-green flex-shrink-0" aria-hidden="true" />
+                        <h5 className="text-sm font-semibold text-foreground">
+                          {group.heading}
+                        </h5>
+                      </div>
+                      <p className="text-xs sm:text-sm text-muted-foreground pl-6 leading-relaxed">
+                        {group.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Technologies */}
+              <div className="pt-2 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-muted-foreground mr-2">Technologies:</span>
+                {item.technologies.map((tech) => (
+                  <Badge key={tech} variant="outline" className="rounded-full text-xs font-mono">
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

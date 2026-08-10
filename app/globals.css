@@ -6,7 +6,7 @@
 
 @theme {
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 :root {
@@ -42,9 +42,7 @@
   --sidebar-accent-foreground: oklch(0.3211 0 0);
   --sidebar-border: oklch(0.8576 0 0);
   --sidebar-ring: oklch(0.4891 0 0);
-  --font-sans: Montserrat, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Fira Code, monospace;
   --radius: 0.35rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 20% / 0.07);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 20% / 0.07);
@@ -92,6 +90,10 @@
     0.8316 97.34%,
     1 100%
   );
+  --accent-green: oklch(0.50 0.12 155);
+  --accent-green-foreground: oklch(0.98 0 0);
+  --accent-green-subtle: oklch(0.94 0.03 155);
+  --accent-green-border: oklch(0.85 0.06 155);
 }
 
 .dark {
@@ -109,6 +111,10 @@
   --muted-foreground: oklch(0.5999 0 0);
   --accent: oklch(0.3715 0 0);
   --accent-foreground: oklch(0.8853 0 0);
+  --accent-green: oklch(0.68 0.14 155);
+  --accent-green-foreground: oklch(0.15 0 0);
+  --accent-green-subtle: oklch(0.25 0.04 155);
+  --accent-green-border: oklch(0.35 0.08 155);
   --destructive: oklch(0.6591 0.1530 22.1703);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.3290 0 0);
@@ -127,9 +133,7 @@
   --sidebar-accent-foreground: oklch(0.8853 0 0);
   --sidebar-border: oklch(0.3290 0 0);
   --sidebar-ring: oklch(0.7058 0 0);
-  --font-sans: Inter, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Fira Code, monospace;
   --radius: 0.35rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 20% / 0.07);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 20% / 0.07);
@@ -141,7 +145,29 @@
   --shadow-2xl: 0px 2px 0px 0px hsl(0 0% 20% / 0.38);
 }
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
 @theme inline {
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-foreground: var(--accent-green-foreground);
+  --color-accent-green-subtle: var(--accent-green-subtle);
+  --color-accent-green-border: var(--accent-green-border);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -175,10 +201,6 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
-
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -194,39 +216,39 @@
   --shadow-2xl: var(--shadow-2xl);
 }
 
-/* Theme Toggle Animation - View Transitions API */
+/* Circular theme reveal; next-themes still suppresses ordinary CSS transitions. */
 ::view-transition-group(root) {
-  animation-timing-function: var(--expo-out);
+  animation: none;
+}
+
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 0;
 }
 
 ::view-transition-new(root) {
-  mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter></defs><circle cx="0" cy="0" r="18" fill="white" /></svg>') top left / 0 no-repeat;
-  mask-origin: content-box;
-  animation: scale 1s;
-  transform-origin: top left;
+  animation: theme-reveal 600ms var(--expo-out) both;
+  z-index: 1;
 }
 
-::view-transition-old(root),
-  .dark::view-transition-old(root) {
-  animation: scale 1s;
-  transform-origin: top left;
-  z-index: -1;
-}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-toggle-x) var(--theme-toggle-y));
+  }
 
-.dark::view-transition-new(root) {
-  animation: scale 1s;
-}
-
-@keyframes scale {
   to {
-    mask-size: 350vmax;
+    clip-path: circle(200vmax at var(--theme-toggle-x) var(--theme-toggle-y));
   }
 }
 
-/* Fallback for browsers without View Transitions API */
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
   }
 }
-

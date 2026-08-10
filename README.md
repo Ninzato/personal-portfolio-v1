@@ -1,57 +1,42 @@
-# Beautiful Portfolio Template
+# Ridza Portfolio
 
-A modern and responsive portfolio template built with Next.js, Tailwind CSS, and Shadcn UI, and Shadcn UI Blocks.
+One-page portfolio for Ridza Kalimanto, a freelance web developer building practical business software.
 
-## Demo
+## Stack
 
-[Live Demo](https://shadcn-portfolio-template.vercel.app/)
+- Next.js, React, and TypeScript
+- Tailwind CSS
+- `next-themes` for light and dark themes
 
-## Preview
-
-![Preview](./public/preview.png)
-
-## Features
-
-- 🎨 Modern and clean design
-- 📱 Fully responsive layout
-- 🎯 Built with Next.js 15
-- 💅 Styled with Tailwind CSS `4.0`
-- 🧩 Built with [Shadcn UI](https://ui.shadcn.com) and [Shadcn UI Blocks](https://shadcnui-blocks.com)
-- 🌙 Dark mode support
-
-## Getting Started
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/akash3444/portfolio-template.git
-cd shadcn-ui-landing-page
-```
-
-2. Install dependencies:
+## Local setup
 
 ```bash
 npm install
-```
-
-3. Start the development server:
-
-```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Customization
+## Production build
 
-1. Replace the placeholder images with your own content.
-2. Modify the text and styles in the components to match your brand and messaging.
-3. Add your own features and sections as needed.
+```bash
+npm run build
+npm start
+```
 
-## Why this template?
+## Content and configuration
 
-This project is a base template for a portfolio. It is built with Next.js, Tailwind CSS, Shadcn UI, and Shadcn UI Blocks. It is a great starting point for a portfolio. You can customized the content and media files as per your needs. It is not intended to be a complete solution for a portfolio. It is intended to be a starting point for a portfolio.
+Portfolio copy, projects, services, experience, contact values, and availability are centralized in [`content/portfolio.ts`](content/portfolio.ts).
 
-## Contributing
+Set `portfolioContent.availability.status` to `"open"`, `"limited"`, or `"unavailable"`. The hero and contact section derive their labels and styling from that one value.
 
-If you have any suggestions or improvements, please create an issue or submit a pull request.
+Replace these placeholders before deployment:
+
+- `REPLACE_WITH_WHATSAPP_NUMBER` with the WhatsApp number in international format; the URL helper normalizes it to digits.
+- `REPLACE_WITH_EMAIL_ADDRESS` with the contact email address.
+
+Replace the Komo POS placeholder in `content/portfolio.ts` with a real screenshot path when an approved screenshot is available. The current AlignCV image is [`public/align-cv.png`](public/align-cv.png).
+
+## Deployment
+
+Deploy as a standard Next.js application on a host that supports Next.js server builds. Confirm the canonical domain, social preview asset, contact placeholders, and production build before publishing.

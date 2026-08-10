@@ -3,18 +3,45 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import { portfolioContent } from "@/content/portfolio";
 import { ThemeProvider } from "next-themes";
 
 const geistSans = Geist({
   subsets: ["latin"],
+  variable: "--font-geist-sans",
 });
+
+const siteUrl = "https://ridzakalimanto.me";
+const siteTitle = "Ridza Kalimanto — Freelance Web Developer";
+const siteDescription =
+  "Freelance web developer building dashboards, Point of Sale systems, admin panels, and internal web applications for growing businesses.";
+const socialProfiles = [
+  portfolioContent.contact.githubUrl,
+  portfolioContent.contact.linkedinUrl,
+].filter((url) => {
+  try {
+    return new URL(url).protocol === "https:";
+  } catch {
+    return false;
+  }
+});
+
 export const metadata: Metadata = {
-  title: "Ridza Ninzato - Frontend-Focused Fullstack Developer",
-  description: "Hey there! I'm Ridza — a frontend-focused fullstack developer who enjoys turning ideas into beautiful, user-friendly web apps. I work with React, Next.js, Tailwind CSS, and Supabase to build fast, responsive, and delightful digital experiences.",
-  keywords: ["Ridza", "Ninzato", "Frontend Developer", "Fullstack Developer", "React", "Next.js", "Tailwind CSS", "Web Development", "Portfolio", "JavaScript", "TypeScript"],
-  authors: [{ name: "Ridza Ninzato", url: "https://github.com/Ninzato" }],
-  creator: "Ridza Ninzato",
-  publisher: "Ridza Ninzato",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  keywords: [
+    "Ridza Kalimanto",
+    "Ninzato",
+    "Freelance Web Developer",
+    "Web Application Development",
+    "Dashboard Development",
+    "Point of Sale Systems",
+    "Internal Business Applications",
+  ],
+  authors: [{ name: "Ridza Kalimanto", url: portfolioContent.contact.githubUrl }],
+  creator: "Ridza Kalimanto",
+  publisher: "Ridza Kalimanto",
   robots: {
     index: true,
     follow: true,
@@ -29,40 +56,31 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "ridzakalimanto.me",
-    siteName: "Ridza Ninzato - Portfolio",
-    title: "Ridza Ninzato - Frontend-Focused Fullstack Developer",
-    description: "Hey there! I'm Ridza — a frontend-focused fullstack developer who enjoys turning ideas into beautiful, user-friendly web apps. I work with React, Next.js, Tailwind CSS, and Supabase.",
+    url: siteUrl,
+    siteName: "Ninzato — Ridza Kalimanto",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
-        url: "https://ridzakalimanto.me/og-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ridza Ninzato - Frontend-Focused Fullstack Developer",
+        alt: siteTitle,
         type: "image/png",
-      },
-      {
-        url: "https://ridzakalimanto.me/profilePhoto.jpg",
-        width: 500,
-        height: 500,
-        alt: "Ridza Ninzato Profile Photo",
-        type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ridza Ninzato - Frontend-Focused Fullstack Developer",
-    description: "Frontend-focused fullstack developer building beautiful web experiences with React, Next.js, and Tailwind CSS.",
-    images: ["https://ridzakalimanto.me/og-image.png"],
-    creator: "@ninzato",
-    site: "@ninzato",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/og-image.png"],
   },
   verification: {
     google: "66aZLKc0PtYT0wXf3Blu9G0SDm1WsBA0oBE7KY9FFh0",
   },
   alternates: {
-    canonical: "ridzakalimanto.me",
+    canonical: "/",
   },
   category: "technology",
 };
@@ -84,46 +102,35 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
         <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": "Ridza Ninzato",
+              "name": "Ridza Kalimanto",
               "alternateName": "Ninzato",
-              "description": "Frontend-focused fullstack developer specializing in React, Next.js, and modern web technologies",
-              "url": "ridzakalimanto.me",
-              "image": "ridzakalimanto.me/profilePhoto.jpg",
-              "sameAs": [
-                "https://github.com/Ninzato"
-              ],
-              "jobTitle": "Frontend-Focused Fullstack Developer",
-              "worksFor": {
-                "@type": "Organization",
-                "name": "Freelance"
-              },
+              "description": siteDescription,
+              "url": siteUrl,
+              "image": `${siteUrl}/profilePhoto.jpg`,
+              "sameAs": socialProfiles,
+              "jobTitle": "Freelance Web Developer",
               "knowsAbout": [
-                "React",
-                "Next.js",
-                "TypeScript",
-                "JavaScript",
-                "Tailwind CSS",
-                "Supabase",
-                "Web Development",
-                "Frontend Development",
-                "Fullstack Development"
+                "Web application development",
+                "Dashboard development",
+                "Point of Sale systems",
+                "Internal business applications",
+                "Frontend development",
+                "Full-stack development"
               ],
               "hasOccupation": {
                 "@type": "Occupation",
-                "name": "Web Developer",
+                "name": "Freelance Web Developer",
                 "occupationLocation": {
                   "@type": "Place",
                   "name": "Remote"
                 },
-                "skills": "React, Next.js, TypeScript, Tailwind CSS, Supabase"
+                "skills": "Web application development, dashboard development, Point of Sale systems, frontend development, full-stack development"
               }
             })
           }}
@@ -134,28 +141,24 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "Ridza Ninzato Portfolio",
+              "name": "Ninzato — Ridza Kalimanto",
               "alternateName": "Ninzato Portfolio",
-              "url": "ridzakalimanto.me",
-              "description": "Personal portfolio website showcasing frontend and fullstack development projects",
+              "url": siteUrl,
+              "description": siteDescription,
               "inLanguage": "en-US",
-              "isPartOf": {
-                "@type": "WebSite",
-                "url": "ridzakalimanto.me"
-              },
               "about": {
                 "@type": "Person",
-                "name": "Ridza Ninzato"
+                "name": "Ridza Kalimanto"
               },
               "author": {
                 "@type": "Person",
-                "name": "Ridza Ninzato"
+                "name": "Ridza Kalimanto"
               }
             })
           }}
         />
       </head>
-      <body className={`${geistSans.className} antialiased`}>
+      <body className={`${geistSans.variable} ${geistSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

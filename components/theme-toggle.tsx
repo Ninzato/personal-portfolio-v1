@@ -3,12 +3,14 @@
 import { IconBrightness, IconBrightnessOff } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState, useRef } from "react";
+import { flushSync } from "react-dom";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
+  const transitionInFlight = useRef(false);
 
   useEffect(() => {
     setMounted(true);
@@ -16,74 +18,72 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="outline" className="rounded-full shadow-none" size="icon">
-        <IconBrightness size={20} />
+      <Button
+        variant="outline"
+        className="rounded-full shadow-none"
+        size="icon"
+        aria-label="Toggle theme"
+      >
+        <IconBrightness size={20} aria-hidden="true" />
       </Button>
     );
   }
 
-  const animatedThemeToggle = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    
-    // Check if View Transitions API is supported
-    if (!document.startViewTransition) {
-      setTheme(newTheme);
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    if (transitionInFlight.current) return;
+
+    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
+    if (
+      typeof document.startViewTransition !== "function" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setTheme(nextTheme);
       return;
     }
 
-    // Get button position for animation origin
-    if (buttonRef.current) {
-      const rect = buttonRef.current.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      
-      // Convert to percentages for mask positioning
-      const xPercent = (x / window.innerWidth) * 100;
-      const yPercent = (y / window.innerHeight) * 100;
-      
-      // Set CSS custom properties for animation origin
-      document.documentElement.style.setProperty('--theme-toggle-x', `${xPercent}%`);
-      document.documentElement.style.setProperty('--theme-toggle-y', `${yPercent}%`);
-    }
+    const root = document.documentElement;
+    const rect = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--theme-toggle-x", `${rect.left + rect.width / 2}px`);
+    root.style.setProperty("--theme-toggle-y", `${rect.top + rect.height / 2}px`);
+    transitionInFlight.current = true;
+    setIsTransitioning(true);
 
-    // Start the view transition
-    document.startViewTransition(() => {
-      setTheme(newTheme);
-    });
-  };
+    const cleanup = () => {
+      if (!transitionInFlight.current) return;
+      transitionInFlight.current = false;
+      setIsTransitioning(false);
+      root.style.removeProperty("--theme-toggle-x");
+      root.style.removeProperty("--theme-toggle-y");
+    };
 
-  const cycleTheme = () => {
-    if (theme === "light") {
-      animatedThemeToggle();
-    } else if (theme === "dark") {
-      animatedThemeToggle();
-    } else {
-      // Handle system theme or any other theme
-      setTheme("light");
+    try {
+      const transition = document.startViewTransition(() => {
+        flushSync(() => setTheme(nextTheme));
+      });
+      void transition.finished.then(cleanup, cleanup);
+    } catch {
+      cleanup();
+      setTheme(nextTheme);
     }
   };
 
-  const getIcon = () => {
-    switch (resolvedTheme) {
-      case "light":
-        return <IconBrightness size={20} />;
-      case "dark":
-        return <IconBrightnessOff size={20} />;
-      default:
-        return <IconBrightness size={20} />;
-    }
-  };
+  const isDark = resolvedTheme === "dark";
+  const themeLabel = isDark ? "Switch to light theme" : "Switch to dark theme";
 
   return (
     <Button
-      ref={buttonRef}
       variant="outline"
       className="rounded-full shadow-none cursor-pointer"
       size="icon"
-      onClick={cycleTheme}
-      aria-label="Toggle theme"
+      onClick={toggleTheme}
+      aria-label={themeLabel}
+      aria-disabled={isTransitioning}
     >
-      {getIcon()}
+      {isDark ? (
+        <IconBrightnessOff size={20} aria-hidden="true" />
+      ) : (
+        <IconBrightness size={20} aria-hidden="true" />
+      )}
     </Button>
   );
 }
